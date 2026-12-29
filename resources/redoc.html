@@ -49,14 +49,21 @@
   const apis = ${apis};
 
   // initially render first API
-  init(apis[0].url);
+  let redoc = init(apis[0].url);
+
+  // Redoc routes through the URL hash: an anchor from one API is no page in another, so reset it before switching.
+  function show(api) {
+    redoc.unmount();
+    history.replaceState(null, '', location.pathname + location.search);
+    redoc = init(api.url);
+  }
 
   // dynamically building navigation items
   var $list = document.getElementById('links_container');
   apis.forEach(function(api) {
     var $listitem = document.createElement('li');
     $listitem.innerText = api.name;
-    $listitem.addEventListener('click', function() { init(api.url); });
+    $listitem.addEventListener('click', function() { show(api); });
     $list.appendChild($listitem);
   });
 </script>
