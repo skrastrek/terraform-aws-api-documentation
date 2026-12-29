@@ -40,20 +40,23 @@
 
 <redoc scroll-y-offset="body > nav"></redoc>
 
-<script src="https://cdn.redoc.ly/redoc/latest/bundles/redoc.standalone.js"> </script>
-<script>
+<script type="module">
+  // Redoc 3 ships its standalone bundle as an ES module, so it is imported rather than read from window.Redoc.
+  // Pin an exact version: a new major on a floating URL breaks the page.
+  import { init } from "https://cdn.redoc.ly/redoc/v3.4.2/bundles/redoc.standalone.js";
+
   // list of APIs
   const apis = ${apis};
 
   // initially render first API
-  Redoc.init(apis[0].url);
+  init(apis[0].url);
 
   // dynamically building navigation items
   var $list = document.getElementById('links_container');
   apis.forEach(function(api) {
     var $listitem = document.createElement('li');
     $listitem.innerText = api.name;
-    $listitem.addEventListener('click', function() { Redoc.init(api.url); });
+    $listitem.addEventListener('click', function() { init(api.url); });
     $list.appendChild($listitem);
   });
 </script>
